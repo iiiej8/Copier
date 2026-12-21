@@ -1,161 +1,185 @@
-<!doctype html>
-<html lang="en" dir="ltr">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>R1D Map Copier</title>
+<title>USERNAME HUNTER</title>
 <style>
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#080406;color:#f3e8ea;
-    font:16px/1.5 Arial,sans-serif}
-  main{max-width:720px;margin:0 auto;padding:28px 18px}
-  h1{margin:0 0 6px;font-size:34px;letter-spacing:5px;color:#ff2b3d;
-    text-shadow:0 0 12px rgba(255,43,61,.7)}
-  .sub{color:#8f6b72;font-size:13px;letter-spacing:2px;text-transform:uppercase;
-    margin-bottom:22px}
-  .card{background:#12060a;border:1px solid #3a1218;border-radius:12px;
-    padding:16px;margin-bottom:14px}
-  label{display:block;font-size:12px;letter-spacing:1px;color:#c9a4aa;
-    text-transform:uppercase;margin-bottom:6px}
-  input{width:100%;background:#0a0204;border:1px solid #3a1218;
-    border-radius:8px;color:#f3e8ea;padding:10px 12px;font:14px/1.4 Consolas,monospace;
-    outline:none}
-  input:focus{border-color:#ff2b3d;box-shadow:0 0 0 2px rgba(255,43,61,.2)}
-  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-  button{flex:1;min-width:140px;padding:12px 16px;border-radius:8px;
-    border:1px solid #7a1a24;background:#170208;color:#ff2b3d;
-    font-weight:700;letter-spacing:1px;cursor:pointer}
-  button:hover{background:#220409;box-shadow:0 0 14px rgba(255,43,61,.35)}
-  button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
-  #status{margin-top:14px;font:13px/1.5 Consolas,monospace;color:#8f6b72;
-    white-space:pre-wrap;word-break:break-word}
-  #status.ok{color:#62e28e}
-  #status.bad{color:#ff756d}
-  .warn{border-color:#5a0e16;background:#1a0407;color:#ffb3b8;
-    font-size:13px;line-height:1.6}
-  .warn b{color:#ff2b3d}
-  .hint{font-size:12px;color:#6d4a50;margin-top:6px}
-  .link{color:#ff5a6a;font-weight:700;text-decoration:none;
-    border-bottom:1px dashed #7a1a24}
-  .link:hover{color:#fff;border-color:#ff2b3d}
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:linear-gradient(140deg,#210000,#090909 70%);border-bottom:1px solid #700000}
+h1{color:#ff2525;letter-spacing:3px;margin:0;font-size:30px}
+header p{color:#999}
+main{max-width:850px;margin:25px auto;padding:15px}
+.panel{background:#151515;border:1px solid #292929;border-radius:13px;padding:20px;margin-bottom:18px}
+label{display:block;color:#bbb;margin:12px 0 7px}
+select,input,button{width:100%;padding:13px;border-radius:8px;border:1px solid #393939;background:#202020;color:white;font-size:15px}
+button{background:#c90000;border:0;font-weight:bold;cursor:pointer;margin-top:12px}
+button:hover{background:#ff2525}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#202020;padding:12px;border-radius:8px;margin-top:9px;flex-wrap:wrap}
+.result small{color:#aaa}
+.result button{width:auto;margin:0;padding:9px 12px}
+.status{color:#ffbd55;font-size:12px}
+#results{margin-top:15px}
+footer{text-align:center;color:#666;padding:25px}
+@media(max-width:500px){.grid{grid-template-columns:1fr}h1{font-size:24px}}
 </style>
 </head>
 <body>
+<header>
+<h1>USERNAME HUNTER</h1>
+<p>Multi-platform username generator</p>
+</header>
 <main>
-  <h1>R1D</h1>
-  <div class="sub">Map Copier — by r6</div>
+<section class="panel">
+<h2>⚡ Hunter Settings</h2>
+<label>Platform</label>
+<select id="platform">
+<option value="instagram">Instagram</option>
+<option value="tiktok">TikTok</option>
+<option value="discord">Discord</option>
+</select>
+<div class="grid">
+<div>
+<label>Username Length</label>
+<select id="length">
+<option value="3">3 Characters</option>
+<option value="4">4 Characters</option>
+<option value="5" selected>5 Characters</option>
+<option value="6">6 Characters</option>
+<option value="7">7 Characters</option>
+<option value="8">8 Characters</option>
+</select>
+</div>
+<div>
+<label>Quantity</label>
+<select id="quantity">
+<option>10</option>
+<option selected>25</option>
+<option>50</option>
+<option>100</option>
+<option>250</option>
+</select>
+</div>
+</div>
+<label>Username Type</label>
+<select id="type">
+<option value="mixed">Mixed</option>
+<option value="letters">Letters Only</option>
+<option value="numbers">Numbers Only</option>
+<option value="lettersnumbers">Letters + Numbers</option>
+</select>
+<button onclick="generate()">⚡ GENERATE USERNAMES</button>
+</section>
 
-  <div class="card warn">
-    <b>Read this first.</b><br>
-    1. Only <b>uncopylocked</b> places will download.<br>
-    2. This page does <b>not</b> ask for your cookie. If an asset needs login, it returns 401/403 and you must use a local tool instead.<br>
-    3. The downloaded file has no extension. Rename it to <code>.rbxl</code> before opening in Studio.
-  </div>
-
-  <div class="card">
-    <label for="placeId">Place ID</label>
-    <input id="placeId" type="text" inputmode="numeric" placeholder="e.g. 1818">
-    <div class="hint">From the URL: roblox.com/games/<b>PLACE_ID</b>/...</div>
-  </div>
-
-  <div class="card">
-    <label for="version">Version (optional — leave blank for latest)</label>
-    <input id="version" type="text" inputmode="numeric" placeholder="e.g. 12">
-    <div class="row">
-      <button id="go">Download .rbxl</button>
-      <button id="copy">Copy endpoint URL</button>
-    </div>
-    <div id="status">Idle. Paste a Place ID and hit download.</div>
-  </div>
-
-  <div class="card">
-    <b>Alternative (works with copylocked / login-required places):</b><br>
-    Use the URL below in a browser where you are logged into Roblox. It downloads the file directly, no JavaScript, no cookie header.
-    <div class="row">
-      <button id="open">Open asset URL in new tab</button>
-    </div>
-    <div class="hint">After download, rename the file to <code>.rbxl</code>.</div>
-  </div>
+<section class="panel">
+<div class="grid">
+<div><h3>Generated</h3><h2 id="total">0</h2></div>
+<div><h3>Saved</h3><h2 id="saved">0</h2></div>
+</div>
+<div id="results"></div>
+<button onclick="copyAll()">COPY ALL</button>
+<button onclick="download()">DOWNLOAD TXT</button>
+</section>
+<section class="panel">
+<h3>How to check availability</h3>
+<p style="color:#aaa;line-height:1.7">
+Open a username's profile using CHECK PROFILE. If the profile is unavailable, that alone does not prove the username is free. Verify it through the platform's official username settings.
+</p>
+</section>
 </main>
-
+<footer>USERNAME HUNTER • V1.0</footer>
 <script>
-(function(){
-  var placeEl = document.getElementById("placeId");
-  var versionEl = document.getElementById("version");
-  var statusEl = document.getElementById("status");
-  var goBtn = document.getElementById("go");
-  var copyBtn = document.getElementById("copy");
-  var openBtn = document.getElementById("open");
+let usernames=[];
+let saved=new Set();
 
-  function setStatus(text, kind){
-    statusEl.textContent = text;
-    statusEl.className = kind || "";
+function generate(){
+ const platform=document.getElementById('platform').value;
+ const len=Number(document.getElementById('length').value);
+ const qty=Number(document.getElementById('quantity').value);
+ const type=document.getElementById('type').value;
+
+ let chars='abcdefghijklmnopqrstuvwxyz';
+ if(type==='numbers') chars='0123456789';
+ if(type==='lettersnumbers') chars+='0123456789';
+ if(type==='mixed') chars+='0123456789_';
+
+ // Periods are supported in Instagram and Discord,
+ // but not TikTok.
+ if(platform!=='tiktok' && type!=='numbers') chars+='.';
+ if(platform==='discord') chars=chars.replace(/\./g,'').replace(/_/g,'');
+
+ let output=new Set();
+ let attempts=0;
+ while(output.size<qty && attempts<qty*100){
+  attempts++;
+  let name='';
+  for(let i=0;i<len;i++){
+   name+=chars[Math.floor(Math.random()*chars.length)];
   }
+  if(platform==='instagram' && (name.startsWith('.')||name.endsWith('.')||name.includes('..')))continue;
+  output.add(name);
+ }
+ usernames=[...output];
+ render();
+}
 
-  function buildUrl(placeId, version){
-    var base = "https://assetdelivery.roblox.com/v1/asset/?id=" + encodeURIComponent(placeId);
-    if (version) base += "&version=" + encodeURIComponent(version);
-    return base;
-  }
-
-  function download(url, filename){
-    setStatus("Requesting " + url + " ...", "");
-    fetch(url, { credentials: "omit" })
-      .then(function(res){
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.blob();
-      })
-      .then(function(blob){
-        var a = document.createElement("a");
-        var objUrl = URL.createObjectURL(blob);
-        a.href = objUrl;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function(){ URL.revokeObjectURL(objUrl); }, 4000);
-        setStatus("OK — downloaded " + filename + " (" + blob.size + " bytes). Rename to .rbxl if needed.", "ok");
-      })
-      .catch(function(err){
-        setStatus("Failed: " + err.message + "\nIf 401/403: the place is copylocked or needs login. Use the 'Open asset URL' button instead.", "bad");
-      });
-  }
-
-  goBtn.onclick = function(){
-    var id = placeEl.value.trim();
-    var ver = versionEl.value.trim();
-    if (!/^\d+$/.test(id)){ setStatus("Place ID must be a number.", "bad"); return; }
-    var url = buildUrl(id, ver);
-    var name = "place_" + id + (ver ? "_v" + ver : "") + ".rbxl";
-    goBtn.disabled = true;
-    download(url, name);
-    setTimeout(function(){ goBtn.disabled = false; }, 1200);
+function render(){
+ const platform=document.getElementById('platform').value;
+ const box=document.getElementById('results');
+ box.innerHTML='';
+ usernames.forEach(name=>{
+  const div=document.createElement('div');
+  div.className='result';
+  const text=document.createElement('strong');
+  text.textContent=name;
+  const status=document.createElement('span');
+  status.className='status';
+  status.textContent=saved.has(name)?'SAVED':'NOT CHECKED';
+  const actions=document.createElement('div');
+  const check=document.createElement('button');
+  check.textContent='CHECK PROFILE';
+  check.onclick=()=>openProfile(platform,name);
+  const save=document.createElement('button');
+  save.textContent=saved.has(name)?'SAVED':'SAVE';
+  save.onclick=()=>{
+   if(saved.has(name))saved.delete(name);
+   else saved.add(name);
+   render();
   };
+  actions.append(check,save);
+  div.append(text,status,actions);
+  box.append(div);
+ });
+ document.getElementById('total').textContent=usernames.length;
+ document.getElementById('saved').textContent=saved.size;
+}
 
-  copyBtn.onclick = function(){
-    var id = placeEl.value.trim();
-    var ver = versionEl.value.trim();
-    if (!/^\d+$/.test(id)){ setStatus("Place ID must be a number.", "bad"); return; }
-    var url = buildUrl(id, ver);
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(function(){
-        setStatus("Copied: " + url + "\nPaste it in a browser logged into Roblox, then rename to .rbxl.", "ok");
-      }, function(){
-        setStatus("Copy failed — URL: " + url, "bad");
-      });
-    } else {
-      setStatus("Clipboard unavailable — URL: " + url, "");
-    }
-  };
+function openProfile(platform,name){
+ const urls={
+  instagram:'https://www.instagram.com/',
+  tiktok:'https://www.tiktok.com/@',
+  discord:'https://discord.com/users/'
+ };
+ window.open(urls[platform]+encodeURIComponent(name),'_blank');
+}
 
-  openBtn.onclick = function(){
-    var id = placeEl.value.trim();
-    var ver = versionEl.value.trim();
-    if (!/^\d+$/.test(id)){ setStatus("Place ID must be a number.", "bad"); return; }
-    window.open(buildUrl(id, ver), "_blank");
-    setStatus("Opened in new tab. If Roblox is logged in, the file downloads. Rename to .rbxl.", "ok");
-  };
-})();
+async function copyAll(){
+ await navigator.clipboard.writeText(usernames.join('\n'));
+ alert('Copied!');
+}
+
+function download(){
+ const content=[...saved].join('\n') || usernames.join('\n');
+ const blob=new Blob([content],{type:'text/plain'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='usernames.txt';
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
 </script>
 </body>
 </html>
